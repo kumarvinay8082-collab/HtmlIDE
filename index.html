@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My HTML IDE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: white;
+        }
+
+        header {
+            padding: 15px;
+            background: #252526;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            background: #16803c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #20a050;
+        }
+
+        .container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .panel {
+            width: 50%;
+            padding: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 95%;
+            background: #111;
+            color: #00ff90;
+            font-family: monospace;
+            font-size: 15px;
+            padding: 15px;
+            border: 1px solid #444;
+            resize: none;
+        }
+
+        iframe {
+            width: 100%;
+            height: 95%;
+            background: white;
+            border: none;
+        }
+
+        h3 {
+            margin: 5px 0 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>My HTML IDE</h2>
+    <button onclick="runCode()">▶ Run</button>
+</header>
+
+<div class="container">
+
+    <div class="panel">
+        <h3>HTML Editor</h3>
+
+        <textarea id="code">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Page</title>
+</head>
+<body>
+    <h1>Hello World!</h1>
+    <p>Welcome to my HTML IDE.</p>
+
+    <button onclick="alert('Hello!')">
+        Click Me
+    </button>
+</body>
+</html>
+        </textarea>
+    </div>
+
+    <div class="panel">
+        <h3>Live Preview</h3>
+        <iframe id="preview" title="Live preview"></iframe>
+    </div>
+
+</div>
+
+<script>
+    function runCode() {
+        const code = document.getElementById("code").value;
+        const preview = document.getElementById("preview");
+
+        preview.srcdoc = code;
+    }
+
+    // Run code automatically when IDE opens
+    runCode();
+</script>
+
+</body>
+</html>
